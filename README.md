@@ -25,7 +25,7 @@ The extension will now be loaded into Firefox.
 4. Enable **Developer mode** in the top-right corner.
 5. Click **Load unpacked**.
 6. Open the downloaded source folder.
-7. Navigate into the `GoogleChromeVersion` folder and select it.
+7. Select `GoogleChromeVersion`
 
 The extension will now be loaded into Google Chrome.
 
