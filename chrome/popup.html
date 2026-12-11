@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>GitHub Canvas</title>
+  <link rel="stylesheet" href="popup.css" />
+  <link rel="stylesheet" href="colorcontrol.css" />
+</head>
+<body>
+  <header class="bar">
+    <img class="logo" src="images/logo-mark.png" alt="" width="22" height="22" />
+    <div class="titles">
+      <h1>GitHub Canvas</h1>
+      <p id="status" class="status">Changes save as you edit</p>
+    </div>
+    <label class="switch" title="Turn all changes on or off">
+      <input type="checkbox" id="enabled" />
+      <span class="track" aria-hidden="true"></span>
+      <span class="sr-only">Enable changes</span>
+    </label>
+  </header>
+
+  <main>
+    <section class="card">
+      <div class="row">
+        <span class="label">Accent colour</span>
+        <div id="accent" class="color-host"></div>
+      </div>
+      <label class="check-row">
+        <input type="checkbox" id="banner" />
+        <span>Profile banner</span>
+      </label>
+      <div class="swatch" id="swatch" aria-hidden="true"></div>
+    </section>
+
+    <section class="card">
+      <p class="muted">Settings open in the Chrome side panel, next to the page. Every change shows at once.</p>
+      <button id="openOptions" type="button">Open settings panel</button>
+      <button id="pick" type="button" class="ghost">Hide an element on the page</button>
+    </section>
+  </main>
+
+  <footer>
+    <span id="footerNote" class="muted">For github.com in Chrome.</span>
+  </footer>
+
+  <script src="compat.js"></script>
+  <script src="defaults.js"></script>
+  <script src="colorcontrol.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
