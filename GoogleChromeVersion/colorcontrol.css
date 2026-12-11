@@ -1,0 +1,303 @@
+/* Shared by the settings page, the popup and the in-page colour panel. */
+
+.ghc-color {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ghc-color-chip {
+  width: 46px;
+  height: 26px;
+  flex: none;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 6px;
+  background: #b7b7c0;
+  cursor: pointer;
+}
+
+.ghc-color.compact .ghc-color-chip {
+  pointer-events: none;
+}
+
+.ghc-color-hex {
+  width: 88px;
+  padding: 6px 8px;
+  border: 1px solid #2c2c33;
+  border-radius: 6px;
+  background: #101014;
+  color: #e9e9ee;
+  font: 12px/1.2 Consolas, monospace;
+  text-transform: lowercase;
+}
+
+.ghc-color-hex:focus {
+  outline: 1px solid #8f8f9b;
+}
+
+.ghc-color-mini,
+.ghc-color-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ghc-swatch {
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.ghc-color-pop {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 60;
+  width: 236px;
+  padding: 12px;
+  border: 1px solid #2c2c33;
+  border-radius: 10px;
+  background: #141418;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.6);
+  display: grid;
+  gap: 8px;
+}
+
+.ghc-color-pop[hidden] {
+  display: none;
+}
+
+.ghc-color.compact .ghc-color-pop {
+  display: none;
+}
+
+.ghc-slider {
+  display: grid;
+  gap: 2px;
+  font-size: 11px;
+  color: #94949e;
+}
+
+.ghc-slider input[type="range"] {
+  width: 100%;
+  accent-color: #c9c9d2;
+}
+
+/* ---------- in-page picker bar ---------- */
+
+#ghc-picker-bar {
+  position: fixed;
+  left: 50%;
+  bottom: 22px;
+  transform: translateX(-50%);
+  z-index: 2147483001;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  max-width: 92vw;
+  padding: 10px 14px;
+  border: 1px solid #2c2c33;
+  border-radius: 10px;
+  background: #101013;
+  color: #e9e9ee;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.6);
+  font: 13px/1.4 "Segoe UI", system-ui, sans-serif;
+}
+
+#ghc-picker-bar .ghc-pick-text {
+  max-width: 62ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#ghc-picker-bar button {
+  flex: none;
+  padding: 6px 12px;
+  border: 1px solid #3a3a44;
+  border-radius: 7px;
+  background: #2a2a32;
+  color: #e9e9ee;
+  font: inherit;
+  cursor: pointer;
+}
+
+#ghc-picker-bar button:hover {
+  background: #34343e;
+}
+
+/* ---------- in-page colour panel ---------- */
+
+.ghc-panel {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 2147483000;
+  width: 268px;
+  padding: 14px;
+  display: grid;
+  gap: 10px;
+  border: 1px solid #2c2c33;
+  border-radius: 12px;
+  background: #101013;
+  color: #e9e9ee;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+  font: 13px/1.45 "Segoe UI", system-ui, sans-serif;
+  text-align: left;
+}
+
+.ghc-panel .ghc-cp-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 13px;
+}
+
+.ghc-panel .ghc-cp-close {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 1px solid #2c2c33;
+  border-radius: 6px;
+  background: transparent;
+  color: #e9e9ee;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.ghc-panel .ghc-cp-selector {
+  max-height: 44px;
+  overflow: auto;
+  font: 11px/1.4 Consolas, monospace;
+  color: #b9b9c4;
+  word-break: break-all;
+}
+
+.ghc-panel .ghc-cp-row {
+  display: grid;
+  gap: 4px;
+  font-size: 11px;
+  color: #94949e;
+}
+
+.ghc-panel select {
+  padding: 6px 8px;
+  border: 1px solid #2c2c33;
+  border-radius: 6px;
+  background: #18181d;
+  color: #e9e9ee;
+  font: inherit;
+}
+
+.ghc-panel .ghc-cp-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.ghc-panel .ghc-cp-actions button {
+  flex: 1;
+  padding: 7px 10px;
+  border: 1px solid #3a3a44;
+  border-radius: 7px;
+  background: #2a2a32;
+  color: #e9e9ee;
+  font: inherit;
+  cursor: pointer;
+}
+
+.ghc-panel .ghc-cp-actions button:hover {
+  background: #34343e;
+}
+
+.ghc-panel .ghc-cp-actions .ghc-cp-cancel {
+  background: transparent;
+  border-color: #2c2c33;
+  color: #b9b9c4;
+}
+
+.ghc-panel .ghc-color-pop {
+  position: static;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  display: grid;
+}
+
+.ghc-panel .ghc-color-pop[hidden] {
+  display: grid;
+}
+
+.ghc-panel .ghc-color-hex {
+  width: 92px;
+}
+
+.ghc-panel .ghc-color-pop .ghc-slider {
+  margin-top: 2px;
+}
+
+.ghc-panel .ghc-color-swatches {
+  margin-top: 4px;
+}
+
+/* ---------- resize inputs ---------- */
+
+.ghc-panel .ghc-cp-size {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.ghc-panel .ghc-cp-size input {
+  flex: 1;
+  min-width: 0;
+  padding: 6px 8px;
+  border: 1px solid #2c2c33;
+  border-radius: 6px;
+  background: #101014;
+  color: #e9e9ee;
+  font: inherit;
+}
+
+.ghc-panel .ghc-cp-size input:focus {
+  outline: 1px solid #8f8f9b;
+}
+
+.ghc-panel .ghc-cp-size select {
+  width: 72px;
+}
+
+/* ---------- play button on the page ---------- */
+
+#ghc-music-btn {
+  position: fixed;
+  left: 20px;
+  bottom: 20px;
+  z-index: 2147483000;
+  padding: 10px 16px;
+  border: 1px solid #3a3a44;
+  border-radius: 999px;
+  background: #101013;
+  color: #e9e9ee;
+  font: 13px/1.2 "Segoe UI", system-ui, sans-serif;
+  cursor: pointer;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+}
+
+#ghc-music-btn:hover {
+  background: #1d1d23;
+}
+
+/* the opacity slider sits under the hex box in the small popup control */
+.ghc-color.compact .ghc-alpha-row {
+  flex: 1 1 100%;
+}
