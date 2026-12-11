@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>GitHub Canvas settings</title>
+  <link rel="stylesheet" href="options.css" />
+  <link rel="stylesheet" href="colorcontrol.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="nav">
+      <div class="brand">
+        <img class="brand-logo" src="images/logo-wide.png" alt="LunarShade" />
+        <p>GitHub Canvas settings</p>
+      </div>
+
+      <nav id="tabs">
+        <button type="button" data-tab="general" class="active">General</button>
+        <button type="button" data-tab="profile">Profile</button>
+        <button type="button" data-tab="banner">Banner</button>
+        <button type="button" data-tab="music">Music</button>
+        <button type="button" data-tab="repo">Repository</button>
+        <button type="button" data-tab="topbar">Top bar</button>
+        <button type="button" data-tab="colors">Colours</button>
+        <button type="button" data-tab="sizes">Sizes</button>
+        <button type="button" data-tab="hidden">Hidden items</button>
+        <button type="button" data-tab="css">Custom CSS</button>
+      </nav>
+
+      <p class="save" id="saveStatus">All changes saved</p>
+    </aside>
+
+    <main>
+      <!-- GENERAL -->
+      <section data-panel="general">
+        <h2>General</h2>
+        <p class="lead">The basics that touch every page. Everything saves on this computer as you edit.</p>
+
+        <div class="group">
+          <label class="toggle">
+            <input type="checkbox" class="sw" data-path="enabled" />
+            <span class="txt"><b>Turn GitHub Canvas on</b><small>The master switch. Off shows plain GitHub.</small></span>
+          </label>
+
+          <div class="row">
+            <label>Accent colour</label>
+            <div class="inline">
+              <div class="color-host" data-path="accent"></div>
+            </div>
+          </div>
+          <p class="muted">Click a colour to open it. The Opacity slider makes it see-through. At 0% the colour is fully transparent.</p>
+
+          <div class="row stack">
+            <label for="radius">Corner roundness</label>
+            <input type="range" id="radius" data-path="radius" min="0" max="18" step="1" data-unit="px" />
+            <output data-for="radius"></output>
+          </div>
+
+          <div class="row">
+            <label for="font">Font family</label>
+            <input type="text" id="font" data-path="font" placeholder="Leave empty for the default" />
+          </div>
+        </div>
+
+        <h3>Page</h3>
+        <div class="group">
+          <label class="toggle">
+            <input type="checkbox" class="sw" data-path="compact" />
+            <span class="txt"><b>Compact boxes</b><small>Less padding in cards and side panels.</small></span>
+          </label>
+          <label class="toggle">
+            <input type="checkbox" class="sw" data-path="hideFooter" />
+            <span class="txt"><b>Hide the footer</b><small>Removes the link row at the bottom of each page.</small></span>
+          </label>
+          <label class="toggle">
+            <input type="checkbox" class="sw" data-path="hideScrollbars" />
+            <span class="txt"><b>Hide scrollbars</b><small>Scrolling still works.</small></span>
+          </label>
+        </div>
+
+        <h3>Background</h3>
+        <div class="group">
+          <label class="toggle">
+            <input type="checkbox" class="sw" data-path="background.enabled" />
+            <span class="txt"><b>Custom page background</b><small>A colour, an image, or both, behind all pages.</small></span>
+          </label>
+
+          <div class="image-field" data-path="background.image">
+            <div class="image-row">
+              <label class="upload">Upload image, GIF or MP4<input type="file" accept="image/*,video/*,.gif,.mp4,.webm" /></label>
+              <input type="url" class="url-input" placeholder="or paste an image or video URL" />
+              <button type="button" class="ghost clear">Clear</button>
+            </div>
+            <div class="preview"></div>
+          </div>
+          <p class="muted">Photos are shrunk to 1600 pixels wide. GIF files keep their animation and still blur. MP4 files play as a moving wallpaper.</p>
+
+          <div class="row">
+            <label>Background colour</label>
+            <div class="color-host" data-path="background.color"></div>
+          </div>
+          <div class="row stack">
+            <label>Dark overlay</label>
+            <input type="range" data-path="background.overlay" min="0" max="0.9" step="0.05" />
+            <output data-for="background.overlay"></output>
+          </div>
+          <div class="row stack">
+            <label>Blur</label>
+            <input type="range" data-path="background.blur" min="0" max="24" step="1" data-unit="px" />
+            <output data-for="background.blur"></output>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" class="sw" data-path="background.clearSurfaces" />
+            <span class="txt"><b>Clear page panels</b><small>Makes GitHub boxes, table cells and the top bar see-through so your background shows. Borders and lines stay.</small></span>
+          </label>
+        </div>
+
+        <h3>Backup</h3>
+        <div class="group">
+          <div class="row">
+            <button type="button" id="exportBtn">Export settings</button>
+            <label class="upload">Import settings<input type="file" id="importFile" accept="application/json" /></label>
+            <button type="button" class="ghost" id="resetAll">Reset everything</button>
+          </div>
+          <p class="muted">The export file holds your colours, images and CSS, so you can move them to another computer.</p>
+        </div>
+      </section>
+
+      <!-- PROFILE -->
+      <section data-panel="profile" hidden>
+        <h2>Profile page</h2>
+        <p class="lead">Your details, the avatar, and the blocks around them.</p>
+
+        <h3>Avatar</h3>
+        <div class="group">
+          <div class="row">
+            <label for="avatarShape">Avatar shape</label>
+            <select id="avatarShape" data-path="profile.avatarShape">
+              <option value="circle">Circle</option>
+              <option value="rounded">Rounded square</option>
+              <option value="square">Square</option>
+            </select>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" class="sw" data-path="profile.avatarRing" />
+            <span class="txt"><b>Glow ring</b><small>A ring in your accent colour around the avatar.</small></span>
+          </label>
+        </div>
+
+        <h3>Layout</h3>
+        <div class="group">
+          <div class="row">
+            <label for="profileSide">Right column</label>
+            <select id="profileSide" data-path="profile.sidebarSide">
+              <option value="right">Keep on the right</option>
+              <option value="left">Move to the left</option>
+              <option value="hidden">Hide it</option>
+            </select>
+          </div>
+        </div>
+
+        <h3>Hide blocks</h3>
+        <div class="group">
+          <label class="toggle"><input type="checkbox" class="sw" data-path="profile.hide.pinned" /><span class="txt"><b>Pinned repositories</b><small>The pinned cards at the top.</small></span></label>
+          <label class="toggle"><input type="checkbox" class="sw" data-path="profile.hide.graph" /><span class="txt"><b>Contribution graph</b><small>The green squares for the last year.</small></span></label>
+          <label class="toggle"><input type="checkbox" class="sw" data-path="profile.hide.years" /><span class="txt"><b>Year buttons</b><small>The 2026 and 2025 buttons beside the graph.</small></span></label>
+          <label class="toggle"><input type="checkbox" class="sw" data-path="profile.hide.activity" /><span class="txt"><b>Contribution activity</b><small>The month-by-month list under the graph.</small></span></label>
+          <label class="toggle"><input type="checkbox" class="sw" data-path="profile.hide.readme" /><span class="txt"><b>Profile README</b><small>The README card on the profile.</small></span></label>
+          <label class="toggle"><input type="checkbox" class="sw" data-path="profile.hide.achievements" /><span class="txt"><b>Achievements</b><small>The badge list in the right column.</small></span></label>
+          <label class="toggle"><input type="checkbox" class="sw" data-path="profile.hide.orgs" /><span class="txt"><b>Organizations</b><small>The organization avatars.</small></span></label>
+          <label class="toggle"><input type="checkbox" class="sw" data-path="profile.hide.highlights" /><span class="txt"><b>Highlights</b><small>The highlights card.</small></span></label>
+          <label class="toggle"><input type="checkbox" class="sw" data-path="profile.hide.sponsors" /><span class="txt"><b>Sponsors</b><small>The sponsors card.</small></span></label>
+          <label class="toggle"><input type="checkbox" class="sw" data-path="profile.hide.followers" /><span class="txt"><b>Follower links</b><small>The "followers" and "following" links under the bio.</small></span></label>
+          <label class="toggle"><input type="checkbox" class="sw" data-path="profile.hide.follow" /><span class="txt"><b>Follow button</b><small>On other people's profiles.</small></span></label>
+          <label class="toggle"><input type="checkbox" class="sw" data-path="profile.hide.edit" /><span class="txt"><b>Edit profile button</b><small>On your own profile.</small></span></label>
+        </div>
+      </section>
+
+      <!-- BANNER -->
+      <section data-panel="banner" hidden>
+        <h2>Profile banner</h2>
+        <p class="lead">A wide band at the top of a profile. Use a gradient, your own image, or both.</p>
+
+        <div class="group">
+          <label class="toggle">
+            <input type="checkbox" class="sw" data-path="banner.enabled" />
+            <span class="txt"><b>Show the banner</b><small>The banner sits above the profile details.</small></span>
+          </label>
+          <label class="toggle">
+            <input type="checkbox" class="sw" data-path="banner.showOnRepos" />
+            <span class="txt"><b>Also show on repository pages</b><small>Adds the same band above the file list.</small></span>
+          </label>
+        </div>
+
+        <h3>Image</h3>
+        <div class="group">
+          <div class="image-field" data-path="banner.image">
+            <div class="image-row">
+              <label class="upload">Upload image, GIF or MP4<input type="file" accept="image/*,video/*,.gif,.mp4,.webm" /></label>
+              <input type="url" class="url-input" placeholder="or paste an image or video URL" />
+              <button type="button" class="ghost clear">Clear</button>
+            </div>
+            <div class="preview"></div>
+          </div>
+          <p class="muted">Photos are shrunk to 1600 pixels wide. GIF and MP4 files keep their motion. All are saved in the add-on, so they work offline. Files under 25 MB play best.</p>
+
+          <div class="row">
+            <label for="bannerFit">Image fit</label>
+            <select id="bannerFit" data-path="banner.fit">
+              <option value="cover">Fill the band</option>
+              <option value="contain">Show the whole image</option>
+              <option value="stretch">Stretch to the band</option>
+              <option value="custom">Custom size</option>
+            </select>
+          </div>
+          <div class="row stack">
+            <label>Position across</label>
+            <input type="range" data-path="banner.offsetX" min="0" max="100" step="1" data-unit="%" />
+            <output data-for="banner.offsetX"></output>
+          </div>
+          <div class="row stack">
+            <label>Position down</label>
+            <input type="range" data-path="banner.offsetY" min="0" max="100" step="1" data-unit="%" />
+            <output data-for="banner.offsetY"></output>
+          </div>
+          <div class="row stack">
+            <label>Image zoom (custom size)</label>
+            <input type="range" data-path="banner.scale" min="25" max="400" step="5" data-unit="%" />
+            <output data-for="banner.scale"></output>
+          </div>
+          <div class="row">
+            <span class="label">Image position</span>
+            <button type="button" id="resetBannerPos" class="ghost">Reset to centre</button>
+          </div>
+          <div class="row stack">
+            <label>Banner height</label>
+            <input type="range" data-path="banner.height" min="60" max="360" step="10" data-unit="px" />
+            <output data-for="banner.height"></output>
+          </div>
+          <div class="row stack">
+            <label>Dark overlay</label>
+            <input type="range" data-path="banner.overlay" min="0" max="0.9" step="0.05" />
+            <output data-for="banner.overlay"></output>
+          </div>
+          <div class="row stack">
+            <label>Image blur</label>
+            <input type="range" data-path="banner.blur" min="0" max="20" step="1" data-unit="px" />
+            <output data-for="banner.blur"></output>
+          </div>
+        </div>
+
+        <h3>Gradient</h3>
+        <div class="group">
+          <label class="toggle">
+            <input type="checkbox" class="sw" data-path="banner.gradient" />
+            <span class="txt"><b>Gradient colours</b><small>Turn this off to show only your image, with no colours behind it.</small></span>
+          </label>
+          <div class="row">
+            <label>From</label>
+            <div class="color-host" data-path="banner.from"></div>
+          </div>
+          <div class="row">
+            <label>To</label>
+            <div class="color-host" data-path="banner.to"></div>
+          </div>
+          <div class="swatch" id="gradientSwatch"></div>
+        </div>
+
+        <h3>Text on the banner</h3>
+        <div class="group">
+          <div class="row">
+            <label for="bannerCaption">Caption</label>
+            <input type="text" id="bannerCaption" data-path="banner.caption" maxlength="80" placeholder="Leave empty for no text" />
+          </div>
+          <div class="row">
+            <label>Text colour</label>
+            <div class="color-host" data-path="banner.captionColor"></div>
+          </div>
+          <div class="row stack">
+            <label>Text size</label>
+            <input type="range" data-path="banner.captionSize" min="12" max="40" step="1" data-unit="px" />
+            <output data-for="banner.captionSize"></output>
+          </div>
+        </div>
+      </section>
+
+      <!-- MUSIC -->
+      <section data-panel="music" hidden>
+        <h2>Background music</h2>
+        <p class="lead">Play a song while you use GitHub. It keeps going when you move from page to page, and starts again where it stopped after a reload.</p>
+
+        <div class="group">
+          <label class="toggle">
+            <input type="checkbox" class="sw" data-path="music.enabled" />
+            <span class="txt"><b>Play background music</b><small>Firefox may wait for a click on the page before it makes sound.</small></span>
+          </label>
+          <label class="toggle">
+            <input type="checkbox" class="sw" data-path="music.loop" />
+            <span class="txt"><b>Repeat</b><small>Start the song again when it ends.</small></span>
+          </label>
+          <div class="row stack">
+            <label>Volume</label>
+            <input type="range" data-path="music.volume" min="0" max="100" step="1" data-unit="%" />
+            <output data-for="music.volume"></output>
+          </div>
+        </div>
+
+        <h3>Song</h3>
+        <div class="group">
+          <div class="row">
+            <label class="upload">Upload MP3<input type="file" id="musicFile" accept="audio/*,.mp3" /></label>
+            <button type="button" class="ghost" id="musicClear">Clear song</button>
+          </div>
+          <div class="row">
+            <label for="musicUrl">Or a link</label>
+            <input type="url" id="musicUrl" placeholder="https://example.com/song.mp3" />
+          </div>
+          <p class="muted" id="musicStatus">No song yet.</p>
+          <div class="row">
+            <button type="button" id="musicPlay">Play now</button>
+            <button type="button" class="ghost" id="musicPause">Pause</button>
+          </div>
+        </div>
+
+        <h3>Notes</h3>
+        <div class="group">
+          <p class="muted">The song starts by itself, even before you click the page. If Firefox still keeps it quiet, allow sound for github.com once: Settings, Privacy and Security, Autoplay, Allow audio and video. Then reload the tab. A file up to 25 MB is saved in the add-on and works offline. The song restarts itself if it stops, and it starts again where it left off after a reload. With two GitHub tabs open, it plays in one tab only, and it moves to the other tab if you close the first one. If no sound comes, press the small play button in the corner of the page.</p>
+        </div>
+      </section>
+
+      <!-- REPOSITORY -->
+      <section data-panel="repo" hidden>
+        <h2>Repository pages</h2>
+        <p class="lead">The file list, the side panel, and the tabs.</p>
+
+        <h3>Layout</h3>
+        <div class="group">
+          <div class="row">
+            <label for="repoSide">Side panel</label>
+            <select id="repoSide" data-path="repo.sidebarSide">
+              <option value="right">Keep on the right</option>
+              <option value="left">Move to the left</option>
+              <option value="hidden">Hide it</option>
+            </select>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" class="sw" data-path="repo.fullWidth" />
+            <span class="txt"><b>Full width pages</b><small>Uses the whole window instead of a centred column.</small></span>
+          </label>
+        </div>
+
+        <h3>Side panel blocks</h3>
+        <div class="group">
+          <label class="toggle"><input type="checkbox" class="sw" data-path="repo.hide.about" /><span class="txt"><b>About</b><small>The description, website and topics.</small></span></label>
+          <label class="toggle"><input type="checkbox" class="sw" data-path="repo.hide.releases" /><span class="txt"><b>Releases</b><small>The release list.</small></span></label>
+          <label class="toggle"><input type="checkbox" class="sw" data-path="repo.hide.packages" /><span class="txt"><b>Packages</b><small>The package list.</small></span></label>
+          <label class="toggle"><input type="checkbox" class="sw" data-path="repo.hide.contributors" /><span class="txt"><b>Contributors</b><small>The contributor avatars.</small></span></label>
+          <label class="toggle"><input type="checkbox" class="sw" data-path="repo.hide.languages" /><span class="txt"><b>Languages</b><small>The language bar.</small></span></label>
+          <label class="toggle"><input type="checkbox" class="sw" data-path="repo.hide.topics" /><span class="txt"><b>Topics</b><small>The topic tags.</small></span></label>
+          <label class="toggle"><input type="checkbox" class="sw" data-path="repo.hide.deployments" /><span class="txt"><b>Deployments</b><small>The deployment list.</small></span></label>
+          <label class="toggle"><input type="checkbox" class="sw" data-path="repo.hide.usedby" /><span class="txt"><b>Used by</b><small>The "used by" count.</small></span></label>
+        </div>
+
+        <h3>Buttons</h3>
+        <div class="group">
+          <label class="toggle"><input type="checkbox" class="sw" data-path="repo.hide.star" /><span class="txt"><b>Star</b><small>The star button.</small></span></label>
+          <label class="toggle"><input type="checkbox" class="sw" data-path="repo.hide.fork" /><span class="txt"><b>Fork</b><small>The fork button.</small></span></label>
+          <label class="toggle"><input type="checkbox" class="sw" data-path="repo.hide.watch" /><span class="txt"><b>Watch</b><small>The watch and notifications button.</small></span></label>
+          <label class="toggle"><input type="checkbox" class="sw" data-path="repo.hide.sponsor" /><span class="txt"><b>Sponsor</b><small>The sponsor button.</small></span></label>
+        </div>
+
+        <h3>Hide tabs</h3>
+        <div class="group">
+          <label class="toggle"><input type="checkbox" class="sw" data-path="repo.hide.tabsActions" /><span class="txt"><b>Actions</b></span></label>
+          <label class="toggle"><input type="checkbox" class="sw" data-path="repo.hide.tabsProjects" /><span class="txt"><b>Projects</b></span></label>
+          <label class="toggle"><input type="checkbox" class="sw" data-path="repo.hide.tabsWiki" /><span class="txt"><b>Wiki</b></span></label>
+          <label class="toggle"><input type="checkbox" class="sw" data-path="repo.hide.tabsSecurity" /><span class="txt"><b>Security</b></span></label>
+          <label class="toggle"><input type="checkbox" class="sw" data-path="repo.hide.tabsInsights" /><span class="txt"><b>Insights</b></span></label>
+          <label class="toggle"><input type="checkbox" class="sw" data-path="repo.hide.tabsDiscussions" /><span class="txt"><b>Discussions</b></span></label>
+        </div>
+      </section>
+
+      <!-- TOP BAR -->
+      <section data-panel="topbar" hidden>
+        <h2>Top bar</h2>
+        <p class="lead">Hide parts of the black bar at the top of every page.</p>
+        <div class="group">
+          <label class="toggle"><input type="checkbox" class="sw" data-path="topbar.hide.bar" /><span class="txt"><b>Whole top bar</b><small>Hides the black bar and every item in it. This always works.</small></span></label>
+          <label class="toggle"><input type="checkbox" class="sw" data-path="topbar.hide.logo" /><span class="txt"><b>GitHub logo</b><small>The mark and home link on the left.</small></span></label>
+          <label class="toggle"><input type="checkbox" class="sw" data-path="topbar.hide.search" /><span class="txt"><b>Search bar</b><small>The search box in the middle.</small></span></label>
+          <label class="toggle"><input type="checkbox" class="sw" data-path="topbar.hide.create" /><span class="txt"><b>Create ("+") menu</b><small>New repository and import menu.</small></span></label>
+          <label class="toggle"><input type="checkbox" class="sw" data-path="topbar.hide.notifications" /><span class="txt"><b>Notifications bell</b><small>The bell with the unread count.</small></span></label>
+          <label class="toggle"><input type="checkbox" class="sw" data-path="topbar.hide.avatar" /><span class="txt"><b>Profile avatar</b><small>The account menu on the right.</small></span></label>
+          <label class="toggle"><input type="checkbox" class="sw" data-path="topbar.hide.issues" /><span class="txt"><b>Issues link</b></span></label>
+          <label class="toggle"><input type="checkbox" class="sw" data-path="topbar.hide.pulls" /><span class="txt"><b>Pull requests link</b></span></label>
+          <label class="toggle"><input type="checkbox" class="sw" data-path="topbar.hide.explore" /><span class="txt"><b>Explore link</b></span></label>
+          <label class="toggle"><input type="checkbox" class="sw" data-path="topbar.hide.marketplace" /><span class="txt"><b>Marketplace link</b></span></label>
+          <label class="toggle"><input type="checkbox" class="sw" data-path="topbar.hide.sponsors" /><span class="txt"><b>Sponsors link</b></span></label>
+          <label class="toggle"><input type="checkbox" class="sw" data-path="topbar.hide.copilot" /><span class="txt"><b>Copilot link</b></span></label>
+          <label class="toggle"><input type="checkbox" class="sw" data-path="topbar.hide.codespaces" /><span class="txt"><b>Codespaces link</b></span></label>
+        </div>
+        <p class="muted">Some links only exist on some pages. If a switch does nothing, use <b>Whole top bar</b>, or use "Hidden items" to click the part and hide it.</p>
+      </section>
+
+      <!-- COLOURS -->
+      <section data-panel="colors" hidden>
+        <h2>Colour anything</h2>
+        <p class="lead">Click any part of GitHub, choose a colour, then save it. Use this for buttons, cards, text and borders the colour settings do not cover.</p>
+
+        <div class="group">
+          <div class="row">
+            <button type="button" id="colorPickBtn">Pick an element to colour</button>
+            <button type="button" class="ghost" id="clearColors">Remove all colours</button>
+          </div>
+          <p class="muted">Open github.com first. A panel appears at the bottom of the page. Click the part you want, choose the colour, then press Save colour.</p>
+          <div id="colorList" class="hidden-list"></div>
+        </div>
+
+        <h3>Saved rules</h3>
+        <div class="group">
+          <p class="muted">Each rule stores the element's place on the page and its colour. If a page starts to look wrong, remove the rule.</p>
+        </div>
+      </section>
+
+      <!-- SIZES -->
+      <section data-panel="sizes" hidden>
+        <h2>Resize anything</h2>
+        <p class="lead">Click any part of GitHub and give it a width, a height, or both. Use px for a fixed size, or % for a part of its container.</p>
+
+        <div class="group">
+          <div class="row">
+            <button type="button" id="sizePickBtn">Pick an element to resize</button>
+            <button type="button" class="ghost" id="clearSizes">Remove all sizes</button>
+          </div>
+          <p class="muted">Open github.com first. A panel appears at the bottom of the page. Type the size, then press Save size.</p>
+          <div id="sizeList" class="hidden-list"></div>
+        </div>
+
+        <h3>Notes</h3>
+        <div class="group">
+          <p class="muted">Leave a box empty to keep that side as it is. A width also lifts the page's own maximum width, so boxes can grow past their normal size.</p>
+        </div>
+      </section>
+
+      <!-- HIDDEN ITEMS -->
+      <section data-panel="hidden" hidden>
+        <h2>Hidden items</h2>
+        <p class="lead">Hide anything on the page: click it once and it disappears. Good for parts the lists above do not name.</p>
+
+        <div class="group">
+          <div class="row">
+            <button type="button" id="pickBtn">Pick an element on GitHub</button>
+            <button type="button" class="ghost" id="clearHidden">Show everything again</button>
+          </div>
+          <p class="muted">Open github.com in a tab first. The page shows a bar at the bottom. Click the part you want gone, then press Done or Esc.</p>
+          <div id="hiddenList" class="hidden-list"></div>
+        </div>
+      </section>
+
+      <!-- CSS -->
+      <section data-panel="css" hidden>
+        <h2>Custom CSS</h2>
+        <p class="lead">Extra rules for github.com. This gives you full control over anything the switches do not cover.</p>
+        <div class="group">
+          <textarea id="customCss" data-path="css" rows="18" spellcheck="false"
+            placeholder=".avatar-user { border-radius: 50%; }&#10;.BorderGrid-row:has(h2) { border-color: #d2d2da; }"></textarea>
+          <p class="muted">Right-click a part of GitHub, choose "Inspect", then copy the class name you see.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="compat.js"></script>
+  <script src="defaults.js"></script>
+  <script src="colorcontrol.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

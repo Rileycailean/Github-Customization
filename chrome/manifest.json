@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "GitHub Canvas",
+  "version": "3.7.0",
+  "description": "Make GitHub yours: accent colours, image banners, profile and repository layout, top bar control and your own CSS.",
+  "permissions": ["storage", "unlimitedStorage", "tabs", "sidePanel"],
+  "host_permissions": ["https://github.com/*"],
+  "content_scripts": [
+    {
+      "matches": ["https://github.com/*"],
+      "js": ["compat.js", "defaults.js", "colorcontrol.js", "content.js"],
+      "css": ["colorcontrol.css"],
+      "run_at": "document_start"
+    }
+  ],
+  "action": {
+    "default_title": "GitHub Canvas",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "48": "icons/icon-48.png",
+      "96": "icons/icon-96.png"
+    }
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "side_panel": {
+    "default_path": "options.html"
+  },
+  "icons": {
+    "48": "icons/icon-48.png",
+    "96": "icons/icon-96.png"
+  }
+}
